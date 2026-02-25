@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Exercice 3 de la formation Community Manager chez MODE 83 à Draguignan : Créer une page contact professionnelle avec Local WP, Elementor Gratuit et WPForms Lite. Guide pas à pas pour débutants.">
+    <meta name="keywords" content="Formation Community Manager, MODE 83, Draguignan, Exercice 3, Créer une page contact, Local WP, Elementor Gratuit, WPForms Lite, Guide pas à pas, Débutants">
+    <meta name="author" content="MODE 83 - Centre de Formation Numérique à Draguignan">
+    <meta property="og:title" content="Exercice 3 — Créer une page contact avec Elementor + LocalWP | MODE 83">
+    <meta property="og:description" content="Exercice 3 de la formation Community Manager chez MODE 83 à Draguignan : Créer une page contact professionnelle avec Local WP, Elementor Gratuit et WPForms Lite. Guide pas à pas pour débutants.">
+    <meta property="og:image" content="https://mode83.fr/images/exo3-preview.png">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+
+    <title>Exercice 3 — Créer une page contact avec Elementor + LocalWP | MODE 83</title>
+
+    <style>
+        :root {
+            --bg-primary:#080810;--bg-secondary:#10101a;--bg-card:#181828;
+            --accent-primary:#0984e3;--accent-secondary:#74b9ff;--accent-warm:#e17055;
+            --accent-success:#00b894;--accent-warning:#fdcb6e;--accent-danger:#d63031;
+            --accent-localwp:#51E27D;--accent-teal:#00cec9;--accent-purple:#a29bfe;
+            --text-primary:#eef0f6;--text-secondary:#9298b0;--text-muted:#5c6280;
+            --border-color:rgba(9,132,227,0.14);
+            --glow-primary:rgba(9,132,227,0.25);--glow-teal:rgba(0,206,201,0.2);
+            --radius-sm:8px;--radius-md:14px;--radius-lg:20px;
+            --font-display:'Outfit',sans-serif;--font-body:'Space Grotesk',sans-serif;--font-mono:'JetBrains Mono',monospace;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+        body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);line-height:1.7;overflow-x:hidden}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg-primary)}::-webkit-scrollbar-thumb{background:var(--accent-primary);border-radius:10px}
+
+        .ambient-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+        .ambient-bg .orb{position:absolute;border-radius:50%;filter:blur(130px);opacity:.10;animation:orbFloat 24s ease-in-out infinite}
+        .ambient-bg .orb:nth-child(1){width:550px;height:550px;background:var(--accent-primary);top:-8%;right:-5%}
+        .ambient-bg .orb:nth-child(2){width:450px;height:450px;background:var(--accent-teal);bottom:-10%;left:-8%;animation-delay:-9s}
+        .ambient-bg .orb:nth-child(3){width:380px;height:380px;background:var(--accent-localwp);top:45%;left:55%;animation-delay:-16s}
+        @keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,-30px) scale(1.04)}66%{transform:translate(-18px,22px) scale(.96)}}
+
+        /* NAV */
+        .top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(8,8,16,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-color);padding:.6rem 0;transition:all .3s ease}
+        .top-nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.45)}
+        .nav-brand{font-family:var(--font-display);font-weight:800;font-size:1.3rem;color:var(--text-primary);text-decoration:none}
+        .nav-brand span{color:var(--accent-primary)}
+        .nav-progress-wrap{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(9,132,227,.1)}
+        .nav-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent-primary),var(--accent-teal));border-radius:0 3px 3px 0;transition:width .15s ease}
+        .badge-exo{background:linear-gradient(135deg,var(--accent-primary),var(--accent-teal));color:#fff;font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.5px}
+        .badge-localwp{background:rgba(81,226,125,.12);border:1px solid rgba(81,226,125,.3);color:var(--accent-localwp);font-size:.68rem;font-weight:600;padding:3px 10px;border-radius:20px}
+
+        /* HERO */
+        .hero-section{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;position:relative}
+        .hero-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,var(--glow-primary) 0%,transparent 70%);pointer-events:none}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(9,132,227,.12);border:1px solid rgba(9,132,227,.25);padding:8px 20px;border-radius:50px;font-size:1.1rem;color:var(--accent-secondary);margin-bottom:1.2rem;animation:fadeInDown .8s ease}
+        .hero-tech-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:2rem;animation:fadeInDown .8s ease .15s backwards}
+        .tech-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:50px;font-size:1.05rem;font-weight:600;border:1px solid}
+        .tech-badge.localwp{background:rgba(81,226,125,.08);border-color:rgba(81,226,125,.25);color:var(--accent-localwp)}
+        .tech-badge.elementor{background:rgba(9,132,227,.08);border-color:rgba(9,132,227,.25);color:var(--accent-secondary)}
+        .tech-badge.wpforms{background:rgba(225,112,85,.08);border-color:rgba(225,112,85,.25);color:var(--accent-warm)}
+        .hero-title{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin-bottom:1.5rem;animation:fadeInUp .8s ease .2s backwards}
+        .hero-title .gradient-text{background:linear-gradient(135deg,var(--accent-primary) 0%,var(--accent-teal) 50%,var(--accent-localwp) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero-subtitle{font-size:1.1rem;color:var(--text-secondary);max-width:720px;margin:0 auto 2.5rem;animation:fadeInUp .8s ease .4s backwards}
+        .hero-stats{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;animation:fadeInUp .8s ease .6s backwards}
+        .hero-stat{text-align:center}.hero-stat-number{font-family:var(--font-display);font-weight:700;font-size:1.8rem;color:var(--accent-primary)}.hero-stat-label{font-size:1.1rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+
+        /* SIDEBAR */
+        .sidebar-nav{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:999;padding:1rem .7rem;display:flex;flex-direction:column;gap:4px}
+        .sidebar-dot{width:10px;height:10px;border-radius:50%;background:var(--text-muted);border:none;cursor:pointer;transition:all .3s ease;position:relative}
+        .sidebar-dot.active{background:var(--accent-primary);box-shadow:0 0 12px var(--glow-primary);transform:scale(1.3)}
+        .sidebar-dot:hover::after{content:attr(data-label);position:absolute;left:24px;top:50%;transform:translateY(-50%);background:var(--bg-card);color:var(--text-primary);padding:4px 12px;border-radius:6px;font-size:.72rem;white-space:nowrap;border:1px solid var(--border-color)}
+        @media(max-width:768px){.sidebar-nav{display:none}}
+
+        /* SECTIONS */
+        .tuto-section{padding:5rem 0;position:relative}
+        .section-number{font-family:var(--font-display);font-weight:800;font-size:6rem;color:rgba(9,132,227,.06);position:absolute;top:2rem;right:2rem;line-height:1;pointer-events:none;user-select:none}
+        .section-header{margin-bottom:3rem}
+        .section-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.75rem;color:var(--accent-success);text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem}
+        .section-tag i{font-size:.65rem}
+        .section-title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.2;margin-bottom:.8rem}
+        .section-desc{color:var(--text-secondary);font-size:1rem;max-width:700px}
+
+        /* STEP CARD */
+        .step-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.5rem;position:relative;transition:all .4s ease;overflow:hidden}
+        .step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-primary),var(--accent-teal));opacity:0;transition:opacity .3s ease}
+        .step-card:hover{border-color:rgba(9,132,227,.3);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+        .step-card:hover::before{opacity:1}
+        .step-card.completed{border-color:rgba(0,184,148,.3)}
+        .step-card.completed::before{background:var(--accent-success);opacity:1}
+        .step-card.localwp-step{border-color:rgba(81,226,125,.15)}
+        .step-card.localwp-step::before{background:linear-gradient(90deg,var(--accent-localwp),var(--accent-success))}
+        .step-card.plugin-step{border-color:rgba(225,112,85,.15)}
+        .step-card.plugin-step::before{background:linear-gradient(90deg,var(--accent-warm),var(--accent-warning))}
+
+        .step-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem;cursor:pointer}
+        .step-number-badge{min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent-primary),rgba(9,132,227,.5));border-radius:12px;font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:#fff;flex-shrink:0}
+        .step-number-badge.localwp-badge{background:linear-gradient(135deg,var(--accent-localwp),rgba(81,226,125,.5))}
+        .step-number-badge.plugin-badge{background:linear-gradient(135deg,var(--accent-warm),rgba(225,112,85,.5))}
+        .step-number-badge.teal-badge{background:linear-gradient(135deg,var(--accent-teal),rgba(0,206,201,.5))}
+        .step-card.completed .step-number-badge{background:linear-gradient(135deg,var(--accent-success),rgba(0,184,148,.5))}
+
+        .step-title-area{flex:1}.step-title{font-family:var(--font-display);font-weight:600;font-size:1.2rem;margin-bottom:.2rem}.step-time{font-size:.78rem;color:var(--text-muted)}.step-time i{margin-right:4px}
+        .step-toggle{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(9,132,227,.1);border-radius:10px;color:var(--accent-secondary);transition:all .3s ease;cursor:pointer;border:none;flex-shrink:0}
+        .step-toggle i{transition:transform .3s ease}.step-toggle.open i{transform:rotate(180deg)}
+        .step-body{display:none;padding-top:.5rem}.step-body.show{display:block;animation:fadeIn .4s ease}
+
+        .instruction{display:flex;gap:.8rem;padding:.9rem 0;border-bottom:1px solid rgba(9,132,227,.07);align-items:flex-start}.instruction:last-child{border-bottom:none}
+        .instruction-icon{width:28px;height:28px;min-width:28px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.7rem;flex-shrink:0;margin-top:2px}
+        .instruction-icon.click{background:rgba(9,132,227,.15);color:var(--accent-primary)}
+        .instruction-icon.type{background:rgba(0,184,148,.15);color:var(--accent-success)}
+        .instruction-icon.drag{background:rgba(0,206,201,.15);color:var(--accent-teal)}
+        .instruction-icon.info{background:rgba(253,203,110,.15);color:var(--accent-warning)}
+        .instruction-icon.setting{background:rgba(162,155,254,.15);color:var(--accent-purple)}
+        .instruction-icon.localwp{background:rgba(81,226,125,.15);color:var(--accent-localwp)}
+        .instruction-icon.plugin{background:rgba(225,112,85,.15);color:var(--accent-warm)}
+        .instruction-text{font-size:1.1rem;color:var(--text-secondary);line-height:1.65}
+        .instruction-text strong{color:var(--text-primary);font-weight:600}
+        .instruction-text code{background:rgba(9,132,227,.12);color:var(--accent-secondary);padding:2px 8px;border-radius:5px;font-family:var(--font-mono);font-size:.82rem}
+        .instruction-text .localwp-url{background:rgba(81,226,125,.1);color:var(--accent-localwp);padding:2px 8px;border-radius:5px;font-family:var(--font-mono);font-size:.82rem;border:1px solid rgba(81,226,125,.2)}
+
+        /* BOXES */
+        .tip-box{background:rgba(9,132,227,.08);border-left:3px solid var(--accent-primary);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;margin:1rem 0;font-size:1.1rem;color:var(--text-secondary)}.tip-box i{color:var(--accent-primary);margin-right:6px}.tip-box strong{color:var(--accent-secondary)}
+        .warning-box{background:rgba(214,48,49,.08);border-left:3px solid var(--accent-danger);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;margin:1rem 0;font-size:1.1rem;color:var(--text-secondary)}.warning-box i{color:var(--accent-danger);margin-right:6px}
+        .success-box{background:rgba(0,184,148,.08);border-left:3px solid var(--accent-success);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;margin:1rem 0;font-size:1.1rem;color:var(--text-secondary)}.success-box i{color:var(--accent-success);margin-right:6px}
+        .localwp-box{background:rgba(81,226,125,.06);border-left:3px solid var(--accent-localwp);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;margin:1rem 0;font-size:1.1rem;color:var(--text-secondary)}.localwp-box i{color:var(--accent-localwp);margin-right:6px}.localwp-box strong{color:var(--accent-localwp)}
+        .plugin-box{background:rgba(225,112,85,.06);border-left:3px solid var(--accent-warm);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;margin:1rem 0;font-size:1.1rem;color:var(--text-secondary)}.plugin-box i{color:var(--accent-warm);margin-right:6px}.plugin-box strong{color:var(--accent-warm)}
+
+        /* PREVIEW */
+        .preview-mockup{background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-lg);overflow:hidden;margin:1.5rem 0}
+        .mockup-toolbar{display:flex;align-items:center;gap:6px;padding:10px 16px;background:rgba(0,0,0,.3);border-bottom:1px solid var(--border-color)}
+        .mockup-dot{width:10px;height:10px;border-radius:50%}.mockup-dot.red{background:#ff5f57}.mockup-dot.yellow{background:#ffbd2e}.mockup-dot.green{background:#28ca41}
+        .mockup-url{flex:1;text-align:center;font-size:1.1rem;color:var(--text-muted);font-family:var(--font-mono)}
+
+        /* PREREQ */
+        .prereq-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.5rem;text-align:center;transition:all .3s ease;height:100%}
+        .prereq-card:hover{border-color:rgba(9,132,227,.3);transform:translateY(-3px)}
+        .prereq-icon{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:1.4rem;margin:0 auto 1rem}
+        .prereq-card h5{font-family:var(--font-display);font-weight:600;font-size:1rem;margin-bottom:.4rem}.prereq-card p{font-size:.82rem;color:var(--text-muted);margin:0}
+
+        /* CHECK */
+        .check-item{display:flex;align-items:center;gap:.7rem;padding:.5rem 0;cursor:pointer;user-select:none}
+        .check-box{width:22px;height:22px;min-width:22px;border:2px solid var(--text-muted);border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all .3s ease;font-size:.65rem;color:transparent}
+        .check-item.checked .check-box{background:var(--accent-success);border-color:var(--accent-success);color:#fff}
+        .check-item.checked .check-label{text-decoration:line-through;color:var(--text-muted)}
+        .check-label{font-size:.9rem;color:var(--text-secondary);transition:all .3s ease}
+
+        /* TABLE */
+        .recap-table{width:100%;border-collapse:separate;border-spacing:0;margin:1rem 0;font-size:1.1rem}
+        .recap-table th{background:rgba(9,132,227,.12);color:var(--accent-secondary);padding:.7rem 1rem;text-align:left;font-weight:600;border-bottom:1px solid var(--border-color)}
+        .recap-table th:first-child{border-radius:var(--radius-sm) 0 0 0}.recap-table th:last-child{border-radius:0 var(--radius-sm) 0 0}
+        .recap-table td{padding:.6rem 1rem;border-bottom:1px solid rgba(9,132,227,.05);color:var(--text-secondary)}
+        .recap-table tr:last-child td{border-bottom:none}.recap-table tr:hover td{background:rgba(9,132,227,.04)}
+
+        /* PROGRESS */
+        .progress-panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.5rem;position:sticky;top:90px}
+        .progress-title{font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:1rem}
+        .progress-bar-wrap{height:8px;background:rgba(9,132,227,.1);border-radius:10px;overflow:hidden;margin-bottom:.5rem}
+        .progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent-primary),var(--accent-teal));border-radius:10px;transition:width .5s ease;width:0%}
+        .progress-text{font-size:.78rem;color:var(--text-muted);margin-bottom:1.5rem}
+        .progress-section-item{display:flex;align-items:center;gap:.6rem;padding:.55rem 0;font-size:.85rem;color:var(--text-secondary);cursor:pointer;transition:color .3s ease}
+        .progress-section-item:hover{color:var(--text-primary)}
+        .progress-section-item .status-icon{width:20px;height:20px;min-width:20px;border-radius:50%;border:2px solid var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:transparent;transition:all .3s ease}
+        .progress-section-item.done .status-icon{background:var(--accent-success);border-color:var(--accent-success);color:#fff}
+        .progress-section-item.active-section .status-icon{border-color:var(--accent-primary);box-shadow:0 0 8px var(--glow-primary)}
+        .section-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border-color),transparent);margin:1rem 0}
+
+        /* CONTACT PREVIEW */
+        .contact-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:1.2rem}
+        .contact-info-item{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:.78rem;color:var(--text-secondary)}
+        .contact-info-item .ci-icon{width:32px;height:32px;min-width:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+        .map-placeholder{background:linear-gradient(135deg,rgba(9,132,227,.12),rgba(0,206,201,.08));border-radius:12px;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border:1px dashed rgba(9,132,227,.2)}
+        .map-placeholder i{font-size:2.5rem;color:var(--accent-primary);opacity:.4}
+        .map-placeholder span{font-size:.72rem;color:var(--text-muted)}
+
+        /* FOOTER */
+        .site-footer{background:var(--bg-secondary);border-top:1px solid var(--border-color);padding:3rem 0 2rem;text-align:center}
+        .footer-brand{font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--text-primary);margin-bottom:.5rem}.footer-brand span{color:var(--accent-primary)}
+        .footer-text{font-size:.82rem;color:var(--text-muted)}
+
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeInDown{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+        .fade-in-view{opacity:0;transform:translateY(25px);transition:opacity .6s ease,transform .6s ease}
+        .fade-in-view.visible{opacity:1;transform:translateY(0)}
+        .confetti-container{position:fixed;inset:0;pointer-events:none;z-index:9999}
+        .confetti-piece{position:absolute;width:10px;height:10px;top:-10px;animation:confettiFall 3s ease-in forwards}
+        @keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+        @media(max-width:992px){.progress-panel{position:relative;top:0;margin-bottom:2rem}.contact-preview-grid{grid-template-columns:1fr}}
+        @media(max-width:576px){.step-card{padding:1.3rem}.hero-stats{gap:1.5rem}.section-number{font-size:4rem}}
+    </style>
+</head>
+<body>
+
+<div class="ambient-bg"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+
+<!-- NAV -->
+<nav class="top-nav" id="topNav">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between">
+            <a href="#" class="nav-brand"><span>MODE</span>83 — page contact</a>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge-localwp"><i class="fas fa-server me-1"></i>LocalWP</span>
+                <span class="badge-exo">EXERCICE 3</span>
+                <span class="d-none d-md-inline" style="font-size:.78rem;color:var(--text-muted);" id="progressPercent">0%</span>
+            </div>
+        </div>
+    </div>
+    <div class="nav-progress-wrap"><div class="nav-progress-bar" id="navProgressBar"></div></div>
+</nav>
+<div class="sidebar-nav" id="sidebarNav"></div>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero-section" id="hero">
+    <div class="container">
+        <div class="hero-badge"><i class="fas fa-graduation-cap"></i> Formation CM — MODE 83 Draguignan</div>
+        <div class="hero-tech-badges">
+            <span class="tech-badge localwp"><i class="fas fa-server"></i> Local WP</span>
+            <span class="tech-badge elementor"><i class="fab fa-wordpress"></i> Elementor Gratuit</span>
+            <span class="tech-badge wpforms"><i class="fas fa-envelope-open-text"></i> WPForms Lite</span>
+        </div>
+        <h1 class="hero-title">Créer une <span class="gradient-text">page contact<br>professionnelle</span></h1>
+        <p class="hero-subtitle">Guide pas à pas ultra-détaillé pour grands débutants.<br>Carte Google Maps, coordonnées avec icônes, réseaux sociaux et formulaire de contact fonctionnel avec <strong>WPForms Lite</strong> (gratuit).</p>
+        <div class="hero-stats">
+            <div class="hero-stat"><div class="hero-stat-number">3</div><div class="hero-stat-label">Sections</div></div>
+            <div class="hero-stat"><div class="hero-stat-number">~20</div><div class="hero-stat-label">Minutes</div></div>
+            <div class="hero-stat"><div class="hero-stat-number">25+</div><div class="hero-stat-label">Étapes</div></div>
+            <div class="hero-stat"><div class="hero-stat-number">0€</div><div class="hero-stat-label">Coût</div></div>
+        </div>
+    </div>
+</header>
+
+<!-- ═══ MAIN ═══ -->
+<main class="container py-4">
+<div class="row">
+<div class="col-lg-8">
+
+    <!-- ═══ SECTION 0 : PRÉREQUIS ═══ -->
+    <section class="tuto-section fade-in-view" id="section-prerequis" data-nav-label="Prérequis">
+        <span class="section-number">00</span>
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> Avant de commencer</div>
+            <h2 class="section-title">Prérequis &amp; Préparation</h2>
+            <p class="section-desc">Vérifiez votre environnement et installez le plugin WPForms Lite.</p>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="prereq-card" style="border-color:rgba(81,226,125,.15)">
+                    <div class="prereq-icon" style="background:rgba(81,226,125,.12);color:var(--accent-localwp)"><i class="fas fa-server"></i></div>
+                    <h5>Local WP</h5><p>Site démarré</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="prereq-card">
+                    <div class="prereq-icon" style="background:rgba(9,132,227,.12);color:var(--accent-primary)"><i class="fas fa-puzzle-piece"></i></div>
+                    <h5>Elementor Free</h5><p>Installé &amp; activé</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="prereq-card" style="border-color:rgba(225,112,85,.15)">
+                    <div class="prereq-icon" style="background:rgba(225,112,85,.12);color:var(--accent-warm)"><i class="fas fa-envelope-open-text"></i></div>
+                    <h5>WPForms Lite</h5><p>À installer (gratuit)</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="prereq-card">
+                    <div class="prereq-icon" style="background:rgba(0,206,201,.12);color:var(--accent-teal)"><i class="fas fa-map-marker-alt"></i></div>
+                    <h5>Adresse</h5><p>Adresse pour la carte</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 0.1 -->
+        <div class="step-card localwp-step" data-step="0.1">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge localwp-badge"><i class="fas fa-check-circle"></i></div>
+                <div class="step-title-area"><div class="step-title">Vérifier Local WP + Elementor</div><div class="step-time"><i class="fas fa-clock"></i> 1 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon localwp"><i class="fas fa-desktop"></i></div><div class="instruction-text"><strong>Ouvrez Local WP</strong>. Vérifiez que votre site est <strong>démarré</strong> (point vert "Running"). Si vous n'avez pas de site, créez-en un : <strong>"+"</strong> → nommez-le <code>Contact CM</code> → Preferred → admin/admin → <strong>"Add Site"</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"WP Admin"</strong> pour ouvrir le tableau de bord WordPress. Vérifiez qu'<strong>Elementor</strong> apparaît dans le menu de gauche (sinon : Extensions → Ajouter → chercher "Elementor" → Installer → Activer).</div></div>
+            </div>
+        </div>
+
+        <!-- 0.2 : Installer WPForms Lite -->
+        <div class="step-card plugin-step" data-step="0.2">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge plugin-badge"><i class="fas fa-envelope-open-text"></i></div>
+                <div class="step-title-area"><div class="step-title">Installer WPForms Lite (plugin formulaire gratuit)</div><div class="step-time"><i class="fas fa-clock"></i> 2 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Dans le tableau de bord WordPress, cliquez sur <strong>Extensions</strong> (Plugins) dans le menu de gauche → <strong>"Ajouter"</strong> (Add New Plugin).</div></div>
+                <div class="instruction"><div class="instruction-icon type"><i class="fas fa-keyboard"></i></div><div class="instruction-text">Dans la barre de recherche en haut à droite, tapez : <code>WPForms</code></div></div>
+                <div class="instruction"><div class="instruction-icon info"><i class="fas fa-info"></i></div><div class="instruction-text">Le premier résultat doit être <strong>"WPForms Lite — Contact Form by WPForms"</strong> par WPForms. Vérifiez : logo orange avec un bouclier, <strong>6+ millions d'installations actives</strong>.</div></div>
+                <div class="warning-box"><i class="fas fa-exclamation-triangle"></i> <strong>Attention :</strong> Prenez bien <strong>"WPForms Lite"</strong> (gratuit), PAS "WPForms Pro". Ne prenez pas non plus "Contact Form 7" ou d'autres plugins de formulaire — nous utilisons WPForms spécifiquement.</div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"Installer maintenant"</strong> (Install Now). Patientez quelques secondes, puis cliquez sur <strong>"Activer"</strong> (Activate).</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">WPForms peut afficher un assistant de bienvenue. Cliquez sur <strong>"Ignorer"</strong> ou <strong>"Skip this Step"</strong> pour le passer — nous allons créer le formulaire nous-mêmes.</div></div>
+                <div class="plugin-box"><i class="fas fa-info-circle"></i> <strong>Pourquoi WPForms Lite ?</strong> C'est le plugin de formulaire WordPress le plus populaire. La version Lite (gratuite) permet de créer des formulaires de contact simples avec nom, email et message — exactement ce dont nous avons besoin.</div>
+                <div class="success-box"><i class="fas fa-check-circle"></i> <strong>WPForms Lite installé !</strong> Vous voyez maintenant <strong>"WPForms"</strong> dans le menu de gauche de WordPress avec une icône orange.</div>
+            </div>
+        </div>
+
+        <!-- 0.3 : Créer le formulaire dans WPForms -->
+        <div class="step-card plugin-step" data-step="0.3">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge plugin-badge"><i class="fas fa-clipboard-list"></i></div>
+                <div class="step-title-area"><div class="step-title">Créer le formulaire de contact dans WPForms</div><div class="step-time"><i class="fas fa-clock"></i> 3 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Dans le menu de gauche, cliquez sur <strong>WPForms → Ajouter</strong> (Add New).</div></div>
+                <div class="instruction"><div class="instruction-icon type"><i class="fas fa-keyboard"></i></div><div class="instruction-text">Dans le champ <strong>"Nom du formulaire"</strong> (Name Your Form), tapez : <code>Formulaire de Contact</code></div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Juste en dessous, WPForms propose des <strong>modèles prédéfinis</strong>. Cliquez sur <strong>"Simple Contact Form"</strong> (Formulaire de contact simple). C'est le 1er modèle affiché, gratuit.</div></div>
+                <div class="instruction"><div class="instruction-icon info"><i class="fas fa-info"></i></div><div class="instruction-text"><strong>L'éditeur de formulaire WPForms s'ouvre.</strong> Vous voyez votre formulaire avec 3 champs déjà créés :
+                    <br>• <strong>Name</strong> (Nom) — avec Prénom et Nom
+                    <br>• <strong>Email</strong> (Adresse email)
+                    <br>• <strong>Comment or Message</strong> (Commentaire ou Message)
+                </div></div>
+                <div class="tip-box"><i class="fas fa-lightbulb"></i> <strong>Personnaliser les labels en français :</strong> Cliquez sur chaque champ pour le sélectionner, puis modifiez le <strong>"Label"</strong> dans le panneau de gauche :</div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur le champ <strong>"Name"</strong> dans le formulaire. Dans le panneau de gauche :
+                    <br>• <strong>Label :</strong> remplacez "Name" par <code>Nom complet</code>
+                    <br>• Sous <strong>"Format"</strong> : vous pouvez choisir <strong>"Simple"</strong> (un seul champ) au lieu de "Prénom / Nom" si vous préférez.
+                </div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur le champ <strong>"Email"</strong>. Changez le Label en : <code>Adresse email</code></div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur le champ <strong>"Comment or Message"</strong>. Changez le Label en : <code>Votre message</code></div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>Optionnel — Ajouter un champ Téléphone :</strong> Dans le panneau de gauche, sous <strong>"Ajouter des champs"</strong> (Add Fields), trouvez le champ <strong>"Phone"</strong> et glissez-le entre Email et Message. Changez son Label en <code>Téléphone</code>.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>Optionnel — Ajouter un champ Objet :</strong> Glissez un champ <strong>"Single Line Text"</strong> (Texte sur une ligne) entre Email et Message. Changez le Label en <code>Objet</code>.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur le bouton <strong>"Save"</strong> (Sauvegarder) en haut à droite du constructeur WPForms. Un message vert confirme la sauvegarde.</div></div>
+                <div class="plugin-box"><i class="fas fa-info-circle"></i> <strong>Shortcode :</strong> Après la sauvegarde, WPForms génère automatiquement un <strong>shortcode</strong> (code court) pour insérer ce formulaire. Il ressemble à : <code>[wpforms id="XX"]</code> où XX est le numéro du formulaire. Nous l'utiliserons plus tard dans Elementor.</div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur le <strong>« X »</strong> en haut à droite pour fermer l'éditeur WPForms et retourner à WordPress.</div></div>
+                <div class="success-box"><i class="fas fa-check-circle"></i> <strong>Formulaire créé !</strong> Il est sauvegardé dans WPForms et prêt à être inséré dans votre page Elementor.</div>
+            </div>
+        </div>
+
+        <!-- 0.4 : Créer la page -->
+        <div class="step-card" data-step="0.4">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge"><i class="fas fa-file-alt"></i></div>
+                <div class="step-title-area"><div class="step-title">Créer la page &amp; Ouvrir Elementor</div><div class="step-time"><i class="fas fa-clock"></i> 1 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>Pages → Ajouter une nouvelle page</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon type"><i class="fas fa-keyboard"></i></div><div class="instruction-text">Titre : <code>Contactez-nous</code></div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Panneau droit → <strong>Modèle :</strong> <strong>"Elementor Pleine largeur"</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"Modifier avec Elementor"</strong>. L'éditeur visuel s'ouvre.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ SECTION 1 : TITRE H1 ═══ -->
+    <section class="tuto-section fade-in-view" id="section-titre" data-nav-label="Titre H1">
+        <span class="section-number">01</span>
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> Section 1</div>
+            <h2 class="section-title">Titre H1 — "Contactez-nous"</h2>
+            <p class="section-desc">Un titre d'en-tête clair et professionnel pour accueillir le visiteur.</p>
+        </div>
+
+        <!-- 1.1 -->
+        <div class="step-card" data-step="1.1">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">1.1</div>
+                <div class="step-title-area"><div class="step-title">Créer la section titre</div><div class="step-time"><i class="fas fa-clock"></i> 1 min 30</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur le <strong>« + »</strong> → <strong>1 colonne</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Éditez la section → <strong>Style → Arrière-plan :</strong> couleur <code>#0984E3</code> (bleu vif) pour un en-tête coloré et accueillant.</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text"><strong>Avancé → Rembourrage :</strong> <code>60</code>px haut et <code>60</code>px bas.</div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Glissez un widget <strong>Titre</strong> dans la section. Tapez : <code>Contactez-nous</code></div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Configurez :
+                    <br>• <strong>Balise HTML :</strong> H1
+                    <br>• <strong>Alignement :</strong> Centre
+                    <br>• <strong>Style → Couleur :</strong> <code>#FFFFFF</code>
+                    <br>• <strong>Typographie → Famille :</strong> <code>Montserrat</code> | <strong>Taille :</strong> <code>48</code>px | <strong>Graisse :</strong> <code>800</code>
+                </div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text"><strong>Optionnel :</strong> Glissez un widget <strong>Éditeur de texte</strong> sous le titre. Tapez : <code>Nous serions ravis d'échanger avec vous. N'hésitez pas à nous contacter !</code> → Centré, couleur <code>#FFFFFF</code>, taille <code>18</code>px.</div></div>
+                <div class="success-box"><i class="fas fa-check-circle"></i> <strong>Section titre prête</strong> — un bel en-tête bleu vif avec titre blanc.</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ SECTION 2 : COORDONNÉES + CARTE ═══ -->
+    <section class="tuto-section fade-in-view" id="section-coordonnees" data-nav-label="Coordonnées + Carte">
+        <span class="section-number">02</span>
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> Section 2</div>
+            <h2 class="section-title">Coordonnées + Google Maps — 2 Colonnes</h2>
+            <p class="section-desc">Vos informations de contact avec icônes à gauche, une carte Google Maps interactive à droite.</p>
+        </div>
+
+        <div class="preview-mockup mb-4">
+            <div class="mockup-toolbar">
+                <div class="mockup-dot red"></div><div class="mockup-dot yellow"></div><div class="mockup-dot green"></div>
+                <div class="mockup-url">contact-cm.local/#coordonnees</div>
+            </div>
+            <div class="mockup-content" style="padding:0">
+                <div class="contact-preview-grid">
+                    <div style="display:flex;flex-direction:column;gap:4px;padding:8px;">
+                        <div class="contact-info-item"><div class="ci-icon" style="background:rgba(9,132,227,.12);color:var(--accent-primary)"><i class="fas fa-phone-alt"></i></div><div><strong style="color:var(--text-primary);font-size:.82rem;">Téléphone</strong><br>04 94 68 XX XX</div></div>
+                        <div class="contact-info-item"><div class="ci-icon" style="background:rgba(0,184,148,.12);color:var(--accent-success)"><i class="fas fa-envelope"></i></div><div><strong style="color:var(--text-primary);font-size:.82rem;">Email</strong><br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9dfef2f3e9fcfee9ddfcfaf8f3fef8b0fef0b3fbef">[email&#160;protected]</a></div></div>
+                        <div class="contact-info-item"><div class="ci-icon" style="background:rgba(225,112,85,.12);color:var(--accent-warm)"><i class="fas fa-map-marker-alt"></i></div><div><strong style="color:var(--text-primary);font-size:.82rem;">Adresse</strong><br>123 Rue Exemple, Draguignan</div></div>
+                        <div style="display:flex;gap:8px;margin-top:6px;padding-left:42px;">
+                            <div style="width:28px;height:28px;border-radius:50%;background:rgba(9,132,227,.12);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--accent-primary)"><i class="fab fa-facebook-f"></i></div>
+                            <div style="width:28px;height:28px;border-radius:50%;background:rgba(225,112,85,.12);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--accent-warm)"><i class="fab fa-instagram"></i></div>
+                            <div style="width:28px;height:28px;border-radius:50%;background:rgba(0,206,201,.12);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--accent-teal)"><i class="fab fa-linkedin-in"></i></div>
+                            <div style="width:28px;height:28px;border-radius:50%;background:rgba(162,155,254,.12);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--accent-purple)"><i class="fab fa-tiktok"></i></div>
+                        </div>
+                    </div>
+                    <div class="map-placeholder"><i class="fas fa-map-marked-alt"></i><span>Google Maps</span><span style="font-size:.65rem">Carte interactive</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2.1 -->
+        <div class="step-card" data-step="2.1">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">2.1</div>
+                <div class="step-title-area"><div class="step-title">Créer la section 2 colonnes</div><div class="step-time"><i class="fas fa-clock"></i> 30 sec</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur le <strong>« + »</strong> → choisissez la structure à <strong>2 colonnes</strong> (2 rectangles côte à côte).</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text"><strong>Avancé → Rembourrage :</strong> <code>50</code>px haut et bas pour donner de l'espace respirable.</div></div>
+            </div>
+        </div>
+
+        <!-- 2.2 -->
+        <div class="step-card" data-step="2.2">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">2.2</div>
+                <div class="step-title-area"><div class="step-title">Colonne gauche — Icon Box Téléphone</div><div class="step-time"><i class="fas fa-clock"></i> 2 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Glissez le widget <strong>« Boîte d'icône »</strong> (Icon Box) dans la <strong>colonne gauche</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Configurez la <strong>1ère Icon Box — Téléphone</strong> :
+                    <br>• <strong>Icône :</strong> cliquez sur l'icône par défaut → cherchez <code>phone</code> → choisissez l'icône <strong>téléphone</strong> 📞
+                    <br>• <strong>Titre :</strong> <code>Téléphone</code>
+                    <br>• <strong>Description :</strong> <code>04 94 68 XX XX</code> (remplacez par un vrai numéro ou un numéro fictif)
+                </div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Onglet <strong>Style → Icône</strong> :
+                    <br>• <strong>Couleur principale :</strong> <code>#0984E3</code> (bleu)
+                    <br>• <strong>Taille :</strong> <code>40</code>px
+                    <br>• <strong>Espacement :</strong> <code>15</code>px
+                </div></div>
+            </div>
+        </div>
+
+        <!-- 2.3 -->
+        <div class="step-card" data-step="2.3">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">2.3</div>
+                <div class="step-title-area"><div class="step-title">Icon Box Email + Adresse postale</div><div class="step-time"><i class="fas fa-clock"></i> 2 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Glissez une <strong>2ème Boîte d'icône</strong> sous la première (toujours dans la colonne gauche).</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text"><strong>2ème Icon Box — Email :</strong>
+                    <br>• <strong>Icône :</strong> cherchez <code>envelope</code> → icône enveloppe ✉️
+                    <br>• <strong>Titre :</strong> <code>Email</code>
+                    <br>• <strong>Description :</strong> <code><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a5c6cacbd1c4c6d1e5c4c2c0cbc6c088c6c88bc3d7">[email&#160;protected]</a></code>
+                    <br>• <strong>Style → Couleur icône :</strong> <code>#00B894</code> (vert)
+                </div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Glissez une <strong>3ème Boîte d'icône</strong> sous la précédente.</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text"><strong>3ème Icon Box — Adresse :</strong>
+                    <br>• <strong>Icône :</strong> cherchez <code>map-marker</code> → icône localisation 📍
+                    <br>• <strong>Titre :</strong> <code>Adresse</code>
+                    <br>• <strong>Description :</strong> <code>123 Boulevard Georges Clemenceau, 83300 Draguignan</code> (ou l'adresse de MODE 83 / une adresse fictive)
+                    <br>• <strong>Style → Couleur icône :</strong> <code>#E17055</code> (orange)
+                </div></div>
+                <div class="tip-box"><i class="fas fa-lightbulb"></i> <strong>Gain de temps :</strong> Créez la 1ère Icon Box parfaitement stylisée, puis <strong>clic droit → Dupliquer</strong> deux fois. Changez uniquement l'icône, le titre, la description et la couleur de l'icône.</div>
+
+                <table class="recap-table">
+                    <thead><tr><th>Icon Box</th><th>Icône</th><th>Titre</th><th>Couleur</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td><code>phone</code> 📞</td><td>Téléphone</td><td><code>#0984E3</code></td></tr>
+                        <tr><td>2</td><td><code>envelope</code> ✉️</td><td>Email</td><td><code>#00B894</code></td></tr>
+                        <tr><td>3</td><td><code>map-marker</code> 📍</td><td>Adresse</td><td><code>#E17055</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 2.4 -->
+        <div class="step-card" data-step="2.4">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">2.4</div>
+                <div class="step-title-area"><div class="step-title">Ajouter les Icônes de réseaux sociaux</div><div class="step-time"><i class="fas fa-clock"></i> 2 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Dans le panneau de gauche, cherchez le widget <strong>« Icônes sociales »</strong> (Social Icons). Glissez-le <strong>sous la 3ème Icon Box</strong>, toujours dans la colonne gauche.</div></div>
+                <div class="instruction"><div class="instruction-icon info"><i class="fas fa-info"></i></div><div class="instruction-text"><strong>Par défaut</strong>, le widget affiche 3 icônes (Facebook, Twitter, YouTube). Nous allons les personnaliser pour un Community Manager.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur l'élément <strong>"Facebook"</strong> pour le déplier :
+                    <br>• <strong>Icône :</strong> vérifiez que c'est bien <strong>Facebook</strong> (fa-facebook-f)
+                    <br>• <strong>Lien :</strong> tapez <code>https://facebook.com/votre-page</code> (ou laissez <code>#</code> pour un lien fictif)
+                </div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"Twitter"</strong> → changez l'icône :
+                    <br>• Cliquez sur l'icône actuelle → dans la bibliothèque, cherchez <code>instagram</code> → sélectionnez l'icône <strong>Instagram</strong>
+                    <br>• <strong>Lien :</strong> <code>https://instagram.com/votre-compte</code>
+                </div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"YouTube"</strong> → changez l'icône :
+                    <br>• Cherchez <code>linkedin</code> → sélectionnez <strong>LinkedIn</strong>
+                    <br>• <strong>Lien :</strong> <code>https://linkedin.com/in/votre-profil</code>
+                </div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>Ajouter TikTok :</strong> Cliquez sur <strong>"+ Ajouter un élément"</strong> en bas de la liste. Un nouvel élément apparaît :
+                    <br>• Changez l'icône en <strong>TikTok</strong> (cherchez <code>tiktok</code>)
+                    <br>• Lien : <code>https://tiktok.com/@votre-compte</code>
+                </div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Onglet <strong>Style</strong> → personnalisez l'apparence :
+                    <br>• <strong>Forme :</strong> sélectionnez <strong>"Arrondi"</strong> (Rounded) pour des cercles
+                    <br>• <strong>Taille de l'icône :</strong> <code>16</code>px
+                    <br>• <strong>Couleur de l'icône :</strong> <strong>"Officielle"</strong> (Official) — applique automatiquement les couleurs officielles de chaque réseau
+                </div></div>
+                <div class="localwp-box"><i class="fas fa-info-circle"></i> <strong>Version gratuite :</strong> Le widget Icônes Sociales (Social Icons) est bien inclus dans Elementor gratuit. Il supporte plus de 30 réseaux sociaux différents.</div>
+            </div>
+        </div>
+
+        <!-- 2.5 -->
+        <div class="step-card" data-step="2.5">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge teal-badge">2.5</div>
+                <div class="step-title-area"><div class="step-title">Colonne droite — Google Maps</div><div class="step-time"><i class="fas fa-clock"></i> 2 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Dans le panneau de gauche, cherchez le widget <strong>« Google Maps »</strong>. Glissez-le dans la <strong>colonne droite</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon type"><i class="fas fa-keyboard"></i></div><div class="instruction-text">Dans le champ <strong>"Adresse"</strong> (Location), tapez l'adresse complète : <code>Boulevard Georges Clemenceau, 83300 Draguignan, France</code> (ou l'adresse de votre choix).</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Configurez la carte :
+                    <br>• <strong>Zoom :</strong> glissez le curseur vers <code>15</code> (zoom de quartier — assez précis pour voir les rues autour)
+                    <br>• <strong>Hauteur :</strong> <code>400</code>px (pour que la carte soit bien visible et alignée avec la colonne gauche)
+                </div></div>
+                <div class="tip-box"><i class="fas fa-lightbulb"></i> <strong>L'adresse doit être précise</strong> pour que Google Maps centre correctement la carte. Incluez le code postal et le pays. Exemples : "10 Rue de la Paix, 75002 Paris, France" ou "MODE 83, Draguignan, France".</div>
+                <div class="localwp-box"><i class="fas fa-info-circle"></i> <strong>Version gratuite :</strong> Le widget Google Maps est 100% gratuit dans Elementor. La carte est interactive : les visiteurs peuvent zoomer, se déplacer et cliquer pour ouvrir dans Google Maps.</div>
+                <div class="warning-box"><i class="fas fa-exclamation-triangle"></i> <strong>En local (Local WP) :</strong> La carte Google Maps nécessite une <strong>connexion internet</strong> pour s'afficher. Si vous n'avez pas internet, la carte affichera une zone grise — c'est normal. Elle fonctionnera quand le site sera en ligne.</div>
+                <div class="success-box"><i class="fas fa-check-circle"></i> <strong>Section coordonnées terminée !</strong> Colonne gauche : 3 Icon Box (téléphone, email, adresse) + icônes sociales. Colonne droite : carte Google Maps interactive.</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ SECTION 3 : FORMULAIRE ═══ -->
+    <section class="tuto-section fade-in-view" id="section-formulaire" data-nav-label="Formulaire">
+        <span class="section-number">03</span>
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> Section 3</div>
+            <h2 class="section-title">Formulaire de Contact — WPForms</h2>
+            <p class="section-desc">Insérez le formulaire de contact que vous avez créé avec WPForms Lite directement dans Elementor.</p>
+        </div>
+
+        <!-- 3.1 -->
+        <div class="step-card" data-step="3.1">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">3.1</div>
+                <div class="step-title-area"><div class="step-title">Créer la section + Titre "Envoyez-nous un message"</div><div class="step-time"><i class="fas fa-clock"></i> 1 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur le <strong>« + »</strong> → <strong>1 colonne</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Éditez la section → <strong>Style → Arrière-plan :</strong> couleur <code>#F8F9FA</code> (gris très clair) pour distinguer cette section.</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text"><strong>Avancé → Rembourrage :</strong> <code>60</code>px haut et bas.</div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Glissez un widget <strong>Titre</strong>. Tapez : <code>Envoyez-nous un message</code></div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text"><strong>H2</strong>, Centre, Style → Couleur <code>#2C3E50</code>, Taille <code>36</code>px, Graisse <code>700</code>. Marge bas <code>30</code>px.</div></div>
+            </div>
+        </div>
+
+        <!-- 3.2 -->
+        <div class="step-card plugin-step" data-step="3.2">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge plugin-badge">3.2</div>
+                <div class="step-title-area"><div class="step-title">Insérer le formulaire WPForms (Méthode 1 — Widget WPForms)</div><div class="step-time"><i class="fas fa-clock"></i> 1 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon info"><i class="fas fa-info"></i></div><div class="instruction-text"><strong>Bonne nouvelle :</strong> WPForms ajoute automatiquement un <strong>widget Elementor dédié</strong> dans le panneau de gauche. C'est la méthode la plus simple.</div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Dans le panneau de gauche d'Elementor, cherchez le widget <strong>« WPForms »</strong>. Il a une icône orange avec un bouclier. Glissez-le <strong>sous le titre</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Dans les options du widget, un menu déroulant <strong>"Sélectionner un formulaire"</strong> (Select a Form) apparaît. Cliquez dessus et choisissez <strong>"Formulaire de Contact"</strong> (le formulaire que vous avez créé à l'étape 0.3).</div></div>
+                <div class="instruction"><div class="instruction-icon info"><i class="fas fa-info"></i></div><div class="instruction-text"><strong>Le formulaire apparaît instantanément</strong> dans l'aperçu, avec les champs Nom, Email, (Téléphone, Objet si ajoutés) et Message.</div></div>
+                <div class="success-box"><i class="fas fa-check-circle"></i> <strong>C'est fait !</strong> Le formulaire WPForms est inséré. C'est la méthode la plus rapide.</div>
+            </div>
+        </div>
+
+        <!-- 3.3 -->
+        <div class="step-card" data-step="3.3">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">3.3</div>
+                <div class="step-title-area"><div class="step-title">Méthode alternative — Widget Shortcode</div><div class="step-time"><i class="fas fa-clock"></i> 1 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon info"><i class="fas fa-info"></i></div><div class="instruction-text"><strong>Si le widget WPForms n'apparaît pas</strong> dans Elementor (rare mais possible), utilisez le widget <strong>Shortcode</strong> (code court) comme méthode alternative.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>D'abord, trouvez le shortcode :</strong> Allez dans <strong>WPForms → Tous les formulaires</strong> dans le menu WordPress. À côté de votre formulaire, vous voyez une colonne <strong>"Shortcode"</strong> avec un code comme : <code>[wpforms id="XX"]</code>. <strong>Copiez-le</strong> (Ctrl+C).</div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Retournez dans l'éditeur Elementor. Cherchez le widget <strong>« Shortcode »</strong> dans le panneau de gauche et glissez-le sous le titre.</div></div>
+                <div class="instruction"><div class="instruction-icon type"><i class="fas fa-keyboard"></i></div><div class="instruction-text">Dans le champ du widget Shortcode, <strong>collez</strong> (Ctrl+V) le code : <code>[wpforms id="XX"]</code> (avec le bon numéro).</div></div>
+                <div class="instruction"><div class="instruction-icon info"><i class="fas fa-info"></i></div><div class="instruction-text">Le formulaire apparaît dans l'aperçu. Si vous voyez juste le texte du shortcode au lieu du formulaire, cliquez sur <strong>"Appliquer"</strong> ou sauvegardez et rechargez la page.</div></div>
+                <div class="tip-box"><i class="fas fa-lightbulb"></i> <strong>Quelle méthode choisir ?</strong> Le <strong>widget WPForms</strong> est plus simple et plus propre. Le <strong>widget Shortcode</strong> est une solution de secours qui fonctionne toujours. Le résultat final est identique.</div>
+            </div>
+        </div>
+
+        <!-- 3.4 -->
+        <div class="step-card" data-step="3.4">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">3.4</div>
+                <div class="step-title-area"><div class="step-title">Centrer le formulaire + Personnaliser le bouton</div><div class="step-time"><i class="fas fa-clock"></i> 2 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text"><strong>Centrer le formulaire :</strong> Cliquez sur le widget WPForms (ou Shortcode). Dans l'onglet <strong>Avancé</strong>, ajoutez des <strong>Marges</strong> à gauche et à droite pour limiter la largeur :
+                    <br>• <strong>Marge gauche :</strong> <code>15</code>% | <strong>Marge droite :</strong> <code>15</code>%
+                    <br>Cela centre le formulaire et évite qu'il soit trop large.
+                </div></div>
+                <div class="instruction"><div class="instruction-icon info"><i class="fas fa-info"></i></div><div class="instruction-text"><strong>Personnaliser le bouton d'envoi :</strong> Le style du bouton "Envoyer" (Submit) est contrôlé par WPForms, pas par Elementor. Pour le modifier :
+                    <br>1. Allez dans <strong>WPForms → Paramètres du formulaire → Général</strong>
+                    <br>2. Sous <strong>"Submit Button Text"</strong>, changez en : <code>Envoyer le message</code>
+                    <br>3. Sauvegardez
+                </div></div>
+                <div class="tip-box"><i class="fas fa-lightbulb"></i> <strong>Style avancé du bouton :</strong> Pour changer la couleur du bouton d'envoi, vous pouvez ajouter un peu de CSS personnalisé. Dans Elementor : <strong>Menu hamburger (≡) en haut à gauche → CSS personnalisé</strong> (ou dans WordPress : <strong>Apparence → Personnaliser → CSS additionnel</strong>), collez :
+                    <br><br><code>.wpforms-submit { background-color: #0984E3 !important; border-radius: 30px !important; padding: 12px 40px !important; }</code>
+                </div>
+                <div class="localwp-box"><i class="fas fa-info-circle"></i> <strong>Local WP — Emails :</strong> Sur un site local, les emails du formulaire ne seront <strong>PAS envoyés</strong> réellement (il n'y a pas de serveur mail configuré). Pour tester, vous pouvez voir les soumissions dans <strong>WPForms → Entrées</strong> (si disponible) ou installer le plugin "WP Mail Log" pour vérifier que le formulaire fonctionne.</div>
+            </div>
+        </div>
+
+        <!-- 3.5 : PUBLIER -->
+        <div class="step-card" data-step="3.5">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge"><i class="fas fa-rocket"></i></div>
+                <div class="step-title-area"><div class="step-title">Publier &amp; Tester le formulaire</div><div class="step-time"><i class="fas fa-clock"></i> 1 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"PUBLIER"</strong> (ou Ctrl+S) en bas à gauche d'Elementor. Confirmez.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"Voir la page"</strong> pour ouvrir la page dans un nouvel onglet.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>Testez le formulaire :</strong>
+                    <br>• Remplissez les champs (Nom, Email, Message)
+                    <br>• Cliquez sur <strong>"Envoyer"</strong> (Submit)
+                    <br>• Un message de confirmation doit apparaître : <strong>"Merci de nous avoir contactés !"</strong>
+                </div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>Vérifiez les autres éléments :</strong>
+                    <br>• Les <strong>3 Icon Box</strong> (téléphone, email, adresse) sont bien alignées à gauche
+                    <br>• Les <strong>icônes sociales</strong> s'affichent avec les bonnes couleurs
+                    <br>• La <strong>carte Google Maps</strong> est interactive (zoom, déplacement)
+                </div></div>
+                <div class="localwp-box"><i class="fas fa-globe"></i> <strong>Local WP :</strong> Page visible à <span class="localwp-url">http://votre-site.local/contactez-nous/</span>. Utilisez <strong>"Live Link"</strong> pour la partager avec le formateur.</div>
+                <div class="success-box"><i class="fas fa-trophy"></i> <strong>Félicitations !</strong> Votre Page Contact est terminée ! Titre H1 bleu, coordonnées avec icônes + carte Google Maps, icônes sociales et formulaire de contact fonctionnel — le tout avec <strong>Elementor gratuit</strong> + <strong>WPForms Lite</strong> sur <strong>Local WP</strong>.</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ RÉCAPITULATIF ═══ -->
+    <section class="tuto-section fade-in-view" id="section-recap" data-nav-label="Récapitulatif">
+        <span class="section-number">✓</span>
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> Récapitulatif</div>
+            <h2 class="section-title">Checklist &amp; Référence</h2>
+        </div>
+
+        <div class="step-card" style="border-color:rgba(0,184,148,.2)">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge" style="background:linear-gradient(135deg,var(--accent-success),rgba(0,184,148,.5))"><i class="fas fa-clipboard-check"></i></div>
+                <div class="step-title-area"><div class="step-title">Checklist de vérification</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body show">
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Local WP lancé, site démarré (Running)</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">WPForms Lite installé et activé</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Formulaire créé dans WPForms (Nom, Email, Message)</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Modèle "Elementor Pleine largeur"</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Section Titre : H1 "Contactez-nous" blanc sur fond bleu</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Colonne gauche : 3 Icon Box (📞 téléphone, ✉️ email, 📍 adresse)</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Colonne gauche : Widget Icônes sociales (Facebook, Instagram, LinkedIn, TikTok)</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Colonne droite : Carte Google Maps avec adresse (zoom 15, hauteur 400px)</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Section formulaire : Titre H2 + formulaire WPForms inséré et fonctionnel</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Formulaire testé : remplissage + envoi = message de confirmation</div></div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge" style="background:linear-gradient(135deg,var(--accent-primary),rgba(9,132,227,.5))"><i class="fas fa-puzzle-piece"></i></div>
+                <div class="step-title-area"><div class="step-title">Widgets &amp; Plugins utilisés (tous gratuits)</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <table class="recap-table">
+                    <thead><tr><th>Élément</th><th>Section</th><th>Gratuit ?</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Titre</strong> (Heading)</td><td>Titre H1, Titre formulaire</td><td style="color:var(--accent-success)">✅ Oui</td></tr>
+                        <tr><td><strong>Éditeur de texte</strong></td><td>Sous-titre (optionnel)</td><td style="color:var(--accent-success)">✅ Oui</td></tr>
+                        <tr><td><strong>Boîte d'icône</strong> (Icon Box)</td><td>Téléphone, Email, Adresse (×3)</td><td style="color:var(--accent-success)">✅ Oui</td></tr>
+                        <tr><td><strong>Icônes sociales</strong> (Social Icons)</td><td>Facebook, Instagram, LinkedIn, TikTok</td><td style="color:var(--accent-success)">✅ Oui</td></tr>
+                        <tr><td><strong>Google Maps</strong></td><td>Carte interactive</td><td style="color:var(--accent-success)">✅ Oui</td></tr>
+                        <tr><td><strong>WPForms</strong> (widget) ou <strong>Shortcode</strong></td><td>Formulaire de contact</td><td style="color:var(--accent-success)">✅ Oui</td></tr>
+                        <tr><td colspan="3" style="border-top:1px solid var(--border-color);padding-top:.8rem"><strong style="color:var(--accent-warm)">Plugin externe :</strong> WPForms Lite (formulaire de contact — gratuit)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge" style="background:linear-gradient(135deg,var(--accent-warning),rgba(253,203,110,.5))"><i class="fas fa-keyboard"></i></div>
+                <div class="step-title-area"><div class="step-title">Raccourcis clavier Elementor</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <table class="recap-table">
+                    <thead><tr><th>Raccourci</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>Ctrl + S</code></td><td>Sauvegarder / Publier</td></tr>
+                        <tr><td><code>Ctrl + Z</code></td><td>Annuler</td></tr>
+                        <tr><td><code>Ctrl + D</code></td><td>Dupliquer l'élément</td></tr>
+                        <tr><td><code>Suppr</code></td><td>Supprimer l'élément</td></tr>
+                        <tr><td><code>Ctrl + Shift + M</code></td><td>Aperçu responsive</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- RIGHT SIDEBAR -->
+<div class="col-lg-4">
+    <div class="progress-panel" id="progressPanel">
+        <div class="progress-title"><i class="fas fa-chart-line" style="color:var(--accent-primary);margin-right:6px"></i> Progression</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBarFill"></div></div>
+        <div class="progress-text" id="progressText">0 / 15 étapes</div>
+        <div class="section-divider" style="margin:1rem 0"></div>
+        <div class="progress-section-item active-section" data-target="section-prerequis" onclick="scrollToSection(this)"><div class="status-icon"><i class="fas fa-check"></i></div><span>0. Prérequis + WPForms</span></div>
+        <div class="progress-section-item" data-target="section-titre" onclick="scrollToSection(this)"><div class="status-icon"><i class="fas fa-check"></i></div><span>1. Titre H1</span></div>
+        <div class="progress-section-item" data-target="section-coordonnees" onclick="scrollToSection(this)"><div class="status-icon"><i class="fas fa-check"></i></div><span>2. Coordonnées + Maps</span></div>
+        <div class="progress-section-item" data-target="section-formulaire" onclick="scrollToSection(this)"><div class="status-icon"><i class="fas fa-check"></i></div><span>3. Formulaire</span></div>
+        <div class="progress-section-item" data-target="section-recap" onclick="scrollToSection(this)"><div class="status-icon"><i class="fas fa-check"></i></div><span>✓ Récapitulatif</span></div>
+        <div class="section-divider" style="margin:1rem 0"></div>
+        <div style="text-align:center">
+            <button class="btn btn-sm px-3 py-2" style="background:rgba(9,132,227,.15);color:var(--accent-secondary);border:1px solid rgba(9,132,227,.25);border-radius:10px;font-size:.78rem;font-weight:600" onclick="expandAll()"><i class="fas fa-expand-alt me-1"></i> Tout déplier</button>
+            <button class="btn btn-sm px-3 py-2 ms-1" style="background:rgba(0,206,201,.1);color:var(--accent-teal);border:1px solid rgba(0,206,201,.2);border-radius:10px;font-size:.78rem;font-weight:600" onclick="collapseAll()"><i class="fas fa-compress-alt me-1"></i> Tout replier</button>
+        </div>
+        <div class="section-divider" style="margin:1rem 0"></div>
+        <div style="background:rgba(9,132,227,.06);border-radius:var(--radius-md);padding:1rem;font-size:.78rem;color:var(--text-muted);line-height:1.6">
+            <i class="fas fa-info-circle" style="color:var(--accent-primary)"></i>
+            <strong style="color:var(--text-secondary)">Légende :</strong><br>
+            <span style="color:var(--accent-primary)"><i class="fas fa-mouse-pointer"></i></span> Cliquer &nbsp;
+            <span style="color:var(--accent-success)"><i class="fas fa-keyboard"></i></span> Taper &nbsp;
+            <span style="color:var(--accent-teal)"><i class="fas fa-hand-pointer"></i></span> Glisser &nbsp;
+            <span style="color:var(--accent-purple)"><i class="fas fa-cog"></i></span> Régler &nbsp;
+            <span style="color:var(--accent-localwp)"><i class="fas fa-server"></i></span> LocalWP &nbsp;
+            <span style="color:var(--accent-warm)"><i class="fas fa-envelope-open-text"></i></span> WPForms &nbsp;
+            <span style="color:var(--accent-warning)"><i class="fas fa-info"></i></span> Info
+        </div>
+    </div>
+</div>
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand"><span>MODE</span>83</div>
+        <p class="footer-text text-white">Centre de Formation Numérique — Draguignan</p>
+        <p class="footer-text text-white" style="margin-top:4px">Exercice 3 : Page Contact — <strong>Local WP</strong> + <strong>Elementor Gratuit</strong> + <strong>WPForms Lite</strong></p>
+        <p class="footer-text text-white" style="margin-top:4px">Formation CM</p>
+        <p class="footer-text text-white" style="margin-top:8px;opacity: 0.8;">© 2026 MODE 83</p>
+    </div>
+</footer>
+
+<div class="confetti-container" id="confettiContainer"></div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function toggleStep(h){const c=h.closest('.step-card'),b=c.querySelector('.step-body'),t=c.querySelector('.step-toggle');b.classList.toggle('show');t.classList.toggle('open');if(b.classList.contains('show')){c.classList.add('completed');updateProgress()}}
+function expandAll(){document.querySelectorAll('.step-card').forEach(c=>{c.querySelector('.step-body').classList.add('show');c.querySelector('.step-toggle').classList.add('open');c.classList.add('completed')});updateProgress()}
+function collapseAll(){document.querySelectorAll('.step-card').forEach(c=>{c.querySelector('.step-body').classList.remove('show');c.querySelector('.step-toggle').classList.remove('open')})}
+function toggleCheck(i){i.classList.toggle('checked');updateProgress()}
+function updateProgress(){const t=document.querySelectorAll('.step-card').length,d=document.querySelectorAll('.step-card.completed').length,p=Math.round((d/t)*100);document.getElementById('progressBarFill').style.width=p+'%';document.getElementById('progressText').textContent=d+' / '+t+' étapes';document.getElementById('navProgressBar').style.width=p+'%';document.getElementById('progressPercent').textContent=p+'%';if(p===100)launchConfetti()}
+function scrollToSection(e){const t=document.getElementById(e.getAttribute('data-target'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
+function buildSidebarNav(){const s=document.querySelectorAll('.tuto-section'),sb=document.getElementById('sidebarNav');s.forEach(sec=>{const d=document.createElement('button');d.className='sidebar-dot';d.setAttribute('data-label',sec.getAttribute('data-nav-label')||'');d.addEventListener('click',()=>sec.scrollIntoView({behavior:'smooth',block:'start'}));sb.appendChild(d)})}
+function setupObservers(){const fo=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible')}),{threshold:.1});document.querySelectorAll('.fade-in-view').forEach(el=>fo.observe(el));const ss=document.querySelectorAll('.tuto-section'),dots=document.querySelectorAll('.sidebar-dot'),items=document.querySelectorAll('.progress-section-item');const so=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting){const i=Array.from(ss).indexOf(en.target);dots.forEach((d,j)=>d.classList.toggle('active',j===i));items.forEach((p,j)=>p.classList.toggle('active-section',j===i))}}),{threshold:.2,rootMargin:'-80px 0px -50% 0px'});ss.forEach(s=>so.observe(s))}
+function launchConfetti(){const c=document.getElementById('confettiContainer'),cols=['#0984e3','#00cec9','#00b894','#fdcb6e','#51E27D','#e17055'];for(let i=0;i<80;i++){const p=document.createElement('div');p.className='confetti-piece';p.style.left=Math.random()*100+'vw';p.style.background=cols[Math.floor(Math.random()*cols.length)];p.style.animationDelay=Math.random()*2+'s';p.style.borderRadius=Math.random()>.5?'50%':'2px';p.style.width=(Math.random()*8+6)+'px';p.style.height=(Math.random()*8+6)+'px';c.appendChild(p)}setTimeout(()=>c.innerHTML='',5000)}
+document.addEventListener('DOMContentLoaded',()=>{buildSidebarNav();setupObservers();window.addEventListener('scroll',()=>document.getElementById('topNav').classList.toggle('scrolled',window.scrollY>50))})
+</script>
+</body>
+</html>
